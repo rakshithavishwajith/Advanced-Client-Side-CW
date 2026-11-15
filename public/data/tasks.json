@@ -1,0 +1,97 @@
+
+[
+  {
+    "id": 1,
+    "title" : "Complete react coursework" ,
+    "description":"Finish Task manager application" ,
+    "priority": "High",
+    "status": "In progress" ,
+    "dueDate": "2027-01-06",
+    "createdAt": "2026-11-15"
+  },
+  {
+    "id": 2,
+    "title": "Prepare for viva" ,
+    "description": "Review react and typescript concepts" ,
+    "priority": "High",
+    "status": "Pending" ,
+    "dueDate": "2027-01-06" ,
+    "createdAt": "2026-11-15"
+  },
+  
+  {
+    "id": 3,
+    "title": "Review lecture notes",
+    "description": "Study react router and state management" ,
+    "priority": "Medium",
+    "status": "Completed",
+    "dueDate": "2026-11-25",
+    "createdAt": "2026-11-12"
+  },
+
+  {
+    "id": 4,
+    "title": "Design dashboard layout ",
+    "description": "Create dashboard components",
+    "priority": "Medium",
+    "status": "Pending",
+    "dueDate": "2026-11-24" ,
+    "createdAt": "2026-11-15"
+  },
+
+  {
+    "id": 5,
+    "title": "Implement task creation",
+    "description": "Build a form to add new tasks" ,
+    "priority" : "High",
+    "status": "Pending",
+    "dueDate": "2026-11-21",
+    "createdAt": "2026-11-15"
+  },
+  {
+    "id": 6,
+    "title": "Add task filtering" ,
+    "description" : "Filter tasks by priority and status",
+    "priority": "Medium",
+    "status": "Pending",
+    "dueDate": "2026-11-23",
+    "createdAt": "2026-11-15"
+  },
+
+  {
+    "id": 7,
+    "title": "Write documentation ",
+    "description": "Prepare README file" ,
+    "priority": "Low",
+    "status": "Pending",
+    "dueDate": "2026-11-30",
+    "createdAt": "2026-11-15"
+  },
+  {
+    "id": 8,
+    "title":"Test task management",
+    "description": " Test create edit and delete operations" ,
+    "priority": "High",
+    "status": "Pending",
+    "dueDate" : "2026-12-05",
+    "createdAt": "2026-11-15"
+  },
+  {
+    "id": 9,
+    "title": " Create gitHub repository",
+    "description": "Initialize git and push the project ",
+    "priority": "Medium",
+    "status" : "Completed",
+    "dueDate": "2026-11-30",
+    "createdAt": "2026-11-15"
+  },
+  {
+    "id": 10,
+    "title": "Deploy the application",
+    "description": "Publish the application" ,
+    "priority": "Medium",
+    "status": "Pending" ,
+    "dueDate": "2027-01-02",
+    "createdAt": "2026-11-15"
+  }
+]
