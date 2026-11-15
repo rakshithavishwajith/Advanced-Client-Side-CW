@@ -1,0 +1,56 @@
+
+.task-card {
+  background-color: #1e293b;
+  border: 2px solid #334155;
+  border-radius : 12px ;
+  padding: 20px;
+  margin-bottom: 16px;
+  text-align: left;
+  color: white;
+}
+
+
+.taskBadges {
+  display : flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.priorityBadge,
+
+.statusBadge {
+  padding: 6px 12px;
+  border-radius: 20px ;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.priority-high  {
+  background-color: #7f1d1d;
+  color: #fecaca;
+}
+
+.priority-medium {
+  background-color : #78350f;
+  color: #fde68a;
+}
+
+.priority-low {
+  background-color: #14532d ;
+  color: #bbf7d0;
+}
+
+.status-pending {
+  background-color: #374151;
+  color: #e5e7eb ;
+}
+
+.status-in-progress {
+  background-color : #1e40af;
+  color: #bfdbfe;
+}
+
+.status-completed {
+  background-color : #065f46;
+  color: #a7f3d0;
+}
