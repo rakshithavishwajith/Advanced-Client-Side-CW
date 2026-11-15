@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getTasks } from "./services/taskService";
 import type { Task } from "./types/task";
+import TaskCard from "./components/TaskCard";
 
 function App () {
   const [tasks, setTasks] = useState < Task [] > ([]);
@@ -25,14 +26,7 @@ function App () {
       <h2> My Tasks</h2>
 
       {tasks.map((task) => (
-        <div key = {task.id} >
-          <h3> {task.title}</h3>
-          <p> {task.description}</p>
-          <p> Priority {task.priority}</p>
-          <p> Status {task.status}</p>
-          <p> Due date {task.dueDate}</p>
-          <hr/>
-        </div>
+        <TaskCard key={task.id} task= {task} />
       ) 
       )}  
     </div>  
