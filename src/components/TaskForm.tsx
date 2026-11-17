@@ -1,0 +1,131 @@
+import { useState } from "react";
+import type { FormEvent } from "react"; 
+import type { Task ,TaskPriority, TaskStatus } from "../types/task";
+import "./TaskForm.css";
+
+interface TaskFormProperties {
+    onAddTask : (task : Task) => void;
+}    
+
+function TaskForm ({onAddTask} : TaskFormProperties) {
+
+    const [title , setTitle] = useState("") ;
+    const [description, setDescription] = useState("");
+    const [priority, setPriority] = useState <TaskPriority>("Medium");
+    const [status , setStatus] = useState <TaskStatus> ("Pending");
+    const [dueDate , setDueDate]  = useState ("");
+    const [error, setError] = useState ("");
+    
+
+    function handleSubmit (event : FormEvent<HTMLFormElement>) {
+        event.preventDefault() ;
+
+        if (title.trim() === "") {
+            setError ("Task title is required");
+            return ;
+        }
+
+        if (description.trim () === "") {
+            setError ("Task description is required") ;
+            return ;
+        }
+
+        if (dueDate === "") {
+            setError ("Please select due date") ;
+            return;
+        }
+
+        setError ("") ;
+        console.log ("Form Submitted");
+
+        const newTask : Task = {
+            id : Date.now (),
+            title : title.trim() ,
+            description : description.trim() ,
+            priority : priority ,
+            status : status,
+            dueDate: dueDate ,
+            createdDate : new Date ().toISOString().split("T")[0],
+        } ;
+
+        console.log ("New task created" , newTask);
+        onAddTask (newTask);
+
+        setTitle("") ;
+        setDescription("");
+        setPriority("Medium");
+        setStatus("Pending") ;
+        setDueDate("");
+        setError("") ;
+
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <h2> Add New Task </h2>
+            <div>
+                <label htmlFor="taskTitle"> Task Title </label>
+
+                <input id = "taskTitle"
+                type="text" value={title}
+                onChange={(event ) => setTitle(event.target.value)}
+                placeholder="Enter task title"
+                />
+            </div>
+
+            <div>
+                <label htmlFor="taskDescription">Description</label>
+
+                <textarea id="TaskDescription" value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                placeholder="Enter task description"
+                rows = {4}
+                />
+            </div>
+
+            <div>
+                <label htmlFor="taskPriority"> Priority</label>
+                
+                <select id = "taskPriority" value={priority}
+                onChange={(event) => setPriority(event.target.value as TaskPriority)}
+                >
+                    <option value= "Low" > Low </option>
+                    <option value= "Medium"> Medium</option>
+                    <option value = "High" > High </option>
+
+                </select>
+            </div>
+
+            <div>
+                <label htmlFor="taskStatus"> Status</label>
+
+                <select id = "taskStatus" value={status}
+                onChange={(event) => setStatus(event.target.value as TaskStatus)}
+                >
+                    <option value= "Pending"> Pending</option>
+                    <option value = "In progress" > In progress</option>
+                    <option value = "Completed" > Completed </option>
+
+                </select>
+            </div>
+
+            <div> 
+                <label htmlFor="DueDate"> Due Date</label>
+
+                <input id = "DueDate" type="date" value={dueDate}
+                onChange={(event) => setDueDate(event.target.value)}
+
+                />
+            </div>
+
+            {error && <p className="formError"> {error}</p>}
+
+            <button type = "submit" >
+                Add Task
+            </button>
+
+        </form>
+    ) ;
+}
+
+export default TaskForm ;
