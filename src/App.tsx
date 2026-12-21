@@ -7,32 +7,71 @@ import TaskForm from "./components/TaskForm";
 
 const storageKey = "taskflowTasks" ; 
 
+
 function App () {
+
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [loadError, setLoadError] =useState("");
   const [tasks, setTasks] = useState < Task [] > ([]);
   
   useEffect (() => {
-    const savedTasks = localStorage.getItem (storageKey) ;
-
-    if (savedTasks !== null ) {
+    let cancelled = false;
+    async function loadTasks() {
       try {
-        const parsedTasks : Task [] = JSON.parse(savedTasks);
-        setTasks(parsedTasks) ;
-        return;
+        const savedTasks = localStorage.getItem (storageKey) ;
+
+      
+        if (savedTasks !== null ) {
+          try {
+            const parsedTasks : Task [] = JSON.parse(savedTasks);
+
+            if (Array.isArray(parsedTasks)) {
+              if ( !cancelled) {
+                setTasks(parsedTasks);
+                setIsLoaded(true) ;
+              }
+              return
+            }
+
+          } catch (error) {
+            console.error ("Invalid saved tasks" , error);
+          }
+        }
+        const data = await getTasks();
+
+        if (! cancelled) {
+          setTasks(data);
+          setIsLoaded(true);
+        }
+      
       } catch (error) {
-        console.error("Error reading saved tasks", error);
+        if (! cancelled) {
+          setLoadError("Unable to load tasks");
+        }
+        console.error(error);
       }
     }
-    getTasks() 
-      .then((data) => {
-        setTasks (data) ;
-      })
-      .catch((error) => {
-        console.error ("Error while loading tasks" , error) ;
+
+    void loadTasks ();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  
+  useEffect (() => {
+    if (!isLoaded) {
+      return;
+    }
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(tasks));
+    } catch (error) {
+      console.error ("unable to save tasks" , error) ;
+    }
+  }, [tasks, isLoaded] );
     
-      }) ;
-
-  } , [] );
-
 
   const totalTasks = tasks.length;
 
@@ -49,20 +88,18 @@ function App () {
   ).length;
 
   function handleAddTask (task : Task) {
-    setTasks((previousTasks) => {
-      const updatedTasks = [...previousTasks, task];
-
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify(updatedTasks)
-      ) ;
-
-      return updatedTasks ;
-    });
-  }  
-
-
+    setTasks((previousTasks) => [...previousTasks, task]);
   
+  }
+
+  if (loadError) {
+    return <p role = "alert">{loadError}</p>;
+  }
+
+  if(!isLoaded) {
+    return <p role = "status">Loading tasks...</p>
+  }
+
   return (
     <div>
       <h1>TaskFlow - Personal Task Manager</h1>
