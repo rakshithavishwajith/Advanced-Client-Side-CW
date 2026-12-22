@@ -3,9 +3,10 @@ import "./TaskCard.css";
 
 interface TaskCardProperties {
     task : Task;
+    onEdit : (task : Task) => void;
 }
 
-function TaskCard({task} : TaskCardProperties) {
+function TaskCard({task,onEdit} : TaskCardProperties) {
     return (
         <div className="task-card">
             <h3> {task.title}</h3>
@@ -22,8 +23,21 @@ function TaskCard({task} : TaskCardProperties) {
             
             <p>Due date: {task.dueDate}</p>
             <hr />
+
+            <button 
+                type="button" 
+                onClick={() => {
+                    console.log("clicked");
+                    onEdit(task);
+                }}
+            >
+                Edit
+            </button>
         </div>
-    );
+    
+    );  
 }
+
+
 
 export default TaskCard;

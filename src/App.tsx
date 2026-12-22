@@ -13,6 +13,7 @@ function App () {
   const [isLoaded, setIsLoaded] = useState(false);
   const [loadError, setLoadError] =useState("");
   const [tasks, setTasks] = useState < Task [] > ([]);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
   
   useEffect (() => {
     let cancelled = false;
@@ -92,6 +93,17 @@ function App () {
   
   }
 
+  function handleEditTask (task : Task) {
+    console.log("Selected task:", task);
+    setEditingTask(task);
+  }
+
+  function handleUpdateTask (updatedTask : Task){
+    setTasks ((previousTasks) => previousTasks.map((task) =>
+    task.id === updatedTask.id ? updatedTask :task));
+    setEditingTask(null);
+  }
+
   if (loadError) {
     return <p role = "alert">{loadError}</p>;
   }
@@ -127,14 +139,26 @@ function App () {
         </div>
       </div>
 
-      <TaskForm  onAddTask={handleAddTask} />
+      {editingTask !== null ? ( 
+        <TaskForm
+        key={`edit-${editingTask.id}`}
+        initialTask={editingTask}
+        onAddTask={handleUpdateTask}
+        onCancel={() => setEditingTask(null)}
+        />
+
+      ) : (
+        <TaskForm key="add-task"
+        onAddTask={handleAddTask}
+        />
+      )}
 
       <h2> My Tasks</h2>
       <br></br>
 
       <div className="task-grid">
       {tasks.map((task) => (
-        <TaskCard key={task.id} task= {task} />
+        <TaskCard key={task.id} task={task} onEdit={handleEditTask}/>
       ) 
       )}
       </div> 

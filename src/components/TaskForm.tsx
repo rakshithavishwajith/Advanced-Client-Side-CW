@@ -5,15 +5,17 @@ import "./TaskForm.css";
 
 interface TaskFormProperties {
     onAddTask : (task : Task) => void;
+    initialTask?: Task;
+    onCancel?: () => void;
 }    
 
-function TaskForm ({onAddTask} : TaskFormProperties) {
+function TaskForm ({onAddTask, initialTask, onCancel} : TaskFormProperties) {
 
-    const [title , setTitle] = useState("") ;
-    const [description, setDescription] = useState("");
-    const [priority, setPriority] = useState <TaskPriority>("Medium");
-    const [status , setStatus] = useState <TaskStatus> ("Pending");
-    const [dueDate , setDueDate]  = useState ("");
+    const [title , setTitle] = useState( initialTask?.title ??"") ;
+    const [description, setDescription] = useState(initialTask?.description ??"");
+    const [priority, setPriority] = useState <TaskPriority>(initialTask?.priority ??"Medium");
+    const [status , setStatus] = useState <TaskStatus> (initialTask?.status ??"Pending");
+    const [dueDate , setDueDate]  = useState (initialTask?.dueDate ??"");
     const [error, setError] = useState ("");
     
 
@@ -39,13 +41,15 @@ function TaskForm ({onAddTask} : TaskFormProperties) {
         console.log ("Form Submitted");
 
         const newTask : Task = {
-            id : Date.now (),
+            id : initialTask?.id ?? Date.now (),
             title : title.trim() ,
             description : description.trim() ,
             priority : priority ,
             status : status,
             dueDate: dueDate ,
-            createdDate : new Date ().toISOString().split("T")[0],
+            createdDate :
+            initialTask?.createdDate ??
+            new Date ().toISOString().split("T")[0],
         } ;
 
         console.log ("New task created" , newTask);
@@ -62,7 +66,7 @@ function TaskForm ({onAddTask} : TaskFormProperties) {
 
     return (
         <form onSubmit={handleSubmit}>
-            <h2> Add New Task </h2>
+            <h2>{initialTask ? "Edit Task" : "Add New Task"}</h2>
             <div>
                 <label htmlFor="taskTitle"> Task Title </label>
 
@@ -76,7 +80,7 @@ function TaskForm ({onAddTask} : TaskFormProperties) {
             <div>
                 <label htmlFor="taskDescription">Description</label>
 
-                <textarea id="TaskDescription" value={description}
+                <textarea id="taskDescription" value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="Enter task description"
                 rows = {4}
@@ -121,8 +125,12 @@ function TaskForm ({onAddTask} : TaskFormProperties) {
             {error && <p className="formError"> {error}</p>}
 
             <button type = "submit" >
-                Add Task
+                {initialTask ? "Update Task" : "Add Task"}
             </button>
+
+            {onCancel && (
+                <button type="button" onClick={onCancel}>Cancel</button>
+            )}
 
         </form>
     ) ;
