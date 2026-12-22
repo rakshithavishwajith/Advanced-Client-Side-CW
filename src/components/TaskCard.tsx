@@ -4,9 +4,10 @@ import "./TaskCard.css";
 interface TaskCardProperties {
     task : Task;
     onEdit : (task : Task) => void;
+    onDelete : (id : number) => void;
 }
 
-function TaskCard({task,onEdit} : TaskCardProperties) {
+function TaskCard({task,onEdit,onDelete} : TaskCardProperties) {
     return (
         <div className="task-card">
             <h3> {task.title}</h3>
@@ -33,6 +34,8 @@ function TaskCard({task,onEdit} : TaskCardProperties) {
             >
                 Edit
             </button>
+
+            <button type="button" onClick={() => onDelete(task.id)}>Delete</button>
         </div>
     
     );  

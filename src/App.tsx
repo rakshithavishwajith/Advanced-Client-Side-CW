@@ -104,6 +104,21 @@ function App () {
     setEditingTask(null);
   }
 
+  function handleDeleteTask (id : number){
+    const confirmed = window.confirm(
+      "Are you sure you want delete this task?"
+    );
+
+    if (!confirmed){
+      return;
+    }
+    setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id));
+
+    if (editingTask?.id === id){
+      setEditingTask(null);
+    }
+  }
+
   if (loadError) {
     return <p role = "alert">{loadError}</p>;
   }
@@ -158,7 +173,7 @@ function App () {
 
       <div className="task-grid">
       {tasks.map((task) => (
-        <TaskCard key={task.id} task={task} onEdit={handleEditTask}/>
+        <TaskCard key={task.id} task={task} onEdit={handleEditTask} onDelete={handleDeleteTask}/>
       ) 
       )}
       </div> 
