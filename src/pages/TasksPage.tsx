@@ -4,65 +4,31 @@ import type { Task, TaskPriority, TaskStatus } from "../types/task";
 import TaskCard from "../components/TaskCard";
 import "../App.css";
 import TaskForm from "../components/TaskForm";
+import { useTaskStore } from "../store/taskStore";
+import TaskStats from "../components/TaskStats";
 
 const storageKey = "taskflowTasks" ; 
 
 
 function TasksPage () {
 
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [loadError, setLoadError] =useState("");
-  const [tasks, setTasks] = useState < Task [] > ([]);
+  const tasks = useTaskStore((state) => state.tasks);
+  const isLoaded = useTaskStore((state) => state.isLoaded);
+  const loadError = useTaskStore((state) => state.error);
+  const storageError = useTaskStore((state) => state.storageError);
+  const loadTasks = useTaskStore((state) => state.loadTasks);
+  const addTask = useTaskStore ((state) => state.addTask);
+  const updateTask = useTaskStore((state)=> state.updateTask);
+  const deleteTask = useTaskStore((state)=> state.deleteTask);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState <TaskStatus | "All"> ("All");
   const [priorityFilter, setPriorityFilter] = useState <TaskPriority | "All"> ("All");
   const [sortOrder , setSortOrder] = useState <"asc" | "desc"> ("asc");
   
-  useEffect (() => {
-    let cancelled = false;
-    async function loadTasks() {
-      try {
-        const savedTasks = localStorage.getItem (storageKey) ;
-
-      
-        if (savedTasks !== null ) {
-          try {
-            const parsedTasks : Task [] = JSON.parse(savedTasks);
-
-            if (Array.isArray(parsedTasks)) {
-              if ( !cancelled) {
-                setTasks(parsedTasks);
-                setIsLoaded(true) ;
-              }
-              return
-            }
-
-          } catch (error) {
-            console.error ("Invalid saved tasks" , error);
-          }
-        }
-        const data = await getTasks();
-
-        if (! cancelled) {
-          setTasks(data);
-          setIsLoaded(true);
-        }
-      
-      } catch (error) {
-        if (! cancelled) {
-          setLoadError("Unable to load tasks");
-        }
-        console.error(error);
-      }
-    }
-
-    void loadTasks ();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  useEffect(() => {
+    void loadTasks();
+  }, [loadTasks]);
 
   
   useEffect (() => {
@@ -93,7 +59,7 @@ function TasksPage () {
   ).length;
 
   function handleAddTask (task : Task) {
-    setTasks((previousTasks) => [...previousTasks, task]);
+    addTask(task);
   
   }
 
@@ -102,9 +68,8 @@ function TasksPage () {
     setEditingTask(task);
   }
 
-  function handleUpdateTask (updatedTask : Task){
-    setTasks ((previousTasks) => previousTasks.map((task) =>
-    task.id === updatedTask.id ? updatedTask :task));
+  function handleUpdateTask (task : Task){
+    updateTask(task);
     setEditingTask(null);
   }
 
@@ -116,7 +81,7 @@ function TasksPage () {
     if (!confirmed){
       return;
     }
-    setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id));
+    deleteTask(id);
 
     if (editingTask?.id === id){
       setEditingTask(null);
@@ -126,6 +91,8 @@ function TasksPage () {
   if (loadError) {
     return <p role = "alert">{loadError}</p>;
   }
+
+  {storageError && ( <p role="alert" >{storageError}</p>)}
 
   if(!isLoaded) {
     return <p role = "status">Loading tasks...</p>
@@ -155,27 +122,7 @@ function TasksPage () {
       <h1>TaskFlow - Personal Task Manager</h1>
       <p>Total Tasks {tasks.length} </p>
 
-      <div className="dashboard">
-        <div className="stats">
-          <h3>Total Tasks</h3>
-          <p> {totalTasks} </p>
-        </div>
-
-        <div className="stats">
-          <h3> Pending </h3>
-          <p> {pendingTasks} </p>
-        </div>
-
-        <div className="stats">
-          <h3> In progress </h3>
-          <p> {inProgressTasks} </p>
-        </div>
-
-        <div className="stats">
-          <h3> Completed </h3>
-          <p> {completedTasks} </p>
-        </div>
-      </div>
+      <TaskStats tasks={tasks} />
 
       <section className="task-filters">
         <div>

@@ -1,4 +1,5 @@
 import type {Task} from "../types/task";
+import {Link} from "react-router-dom";
 import "./TaskCard.css";
 
 interface TaskCardProperties {
@@ -23,6 +24,10 @@ function TaskCard({task,onEdit,onDelete} : TaskCardProperties) {
             </div>
             
             <p>Due date: {task.dueDate}</p>
+            <hr />
+
+            <Link to = {`/tasks/${task.id}`}> View details </Link>
+
             <hr />
 
             <button 
