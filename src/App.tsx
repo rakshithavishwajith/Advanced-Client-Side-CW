@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getTasks } from "./services/taskService";
-import type { Task } from "./types/task";
+import type { Task, TaskPriority, TaskStatus } from "./types/task";
 import TaskCard from "./components/TaskCard";
 import "./App.css";
 import TaskForm from "./components/TaskForm";
@@ -14,6 +14,10 @@ function App () {
   const [loadError, setLoadError] =useState("");
   const [tasks, setTasks] = useState < Task [] > ([]);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState <TaskStatus | "All"> ("All");
+  const [priorityFilter, setPriorityFilter] = useState <TaskPriority | "All"> ("All");
+  const [sortOrder , setSortOrder] = useState <"asc" | "desc"> ("asc");
   
   useEffect (() => {
     let cancelled = false;
@@ -127,6 +131,25 @@ function App () {
     return <p role = "status">Loading tasks...</p>
   }
 
+  const filteredTasks = tasks.filter((task) => {
+    const query = searchTerm.trim().toLowerCase();
+
+    const matchesSearch = task.title.toLowerCase().includes(query) ||
+    task.description.toLowerCase().includes(query);
+
+    const matchesStatus = statusFilter === "All" || task.status === statusFilter;
+    const matchesPriority = priorityFilter === "All" || task.priority === priorityFilter;
+
+    return (
+      matchesSearch && matchesStatus && matchesPriority
+    );
+  });
+
+  const visibleTasks = [...filteredTasks].sort((a,b) => {
+    return sortOrder === "asc" ? a.dueDate.localeCompare(b.dueDate) : 
+    b.dueDate.localeCompare(a.dueDate);
+  });
+
   return (
     <div>
       <h1>TaskFlow - Personal Task Manager</h1>
@@ -154,6 +177,62 @@ function App () {
         </div>
       </div>
 
+      <section className="task-filters">
+        <div>
+          <label htmlFor="search">Search Tasks</label>
+          <input id="search" type="search" value={searchTerm} 
+          onChange={(event) =>
+            setSearchTerm(event.target.value)
+          }
+          placeholder="Search tasks..."
+          />
+        </div>
+
+        <div>
+          <label htmlFor="statusFilter">Status</label>
+          <select id="statusFilter" value={statusFilter} onChange={(event) =>
+            setStatusFilter(
+              event.target.value as TaskStatus | "All"
+            )
+          }
+          >
+            <option value= "All">All Statuses</option>
+            <option value= "Pending">Pending</option>
+            <option value= "In progress">In progress</option>
+            <option value= "Completed">Completed</option>
+
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="priorityFilter">Priority</label>
+          <select id="priorityFilter" value={priorityFilter} onChange={(event) =>
+            setPriorityFilter(
+              event.target.value as TaskPriority | "All"
+            )
+          }
+          >
+            <option value= "All">All Priorities</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="sortOrder"> Sort by due date</label>
+          <select id = "sortOrder" value={sortOrder} onChange={(event) =>
+            setSortOrder(event.target.value as "asc" | "desc"
+            )
+          }
+          >
+
+            <option value= "asc"> Eaeliest First</option>
+            <option value= "desc">Latest First</option>
+          </select>
+        </div>
+      </section>
+
       {editingTask !== null ? ( 
         <TaskForm
         key={`edit-${editingTask.id}`}
@@ -168,23 +247,24 @@ function App () {
         />
       )}
 
+      
+
       <h2> My Tasks</h2>
       <br></br>
 
       <div className="task-grid">
-      {tasks.map((task) => (
+      {visibleTasks.map((task) => (
         <TaskCard key={task.id} task={task} onEdit={handleEditTask} onDelete={handleDeleteTask}/>
       ) 
+      )}
+      {visibleTasks.length === 0 && (
+        <p role="status">No matching tasks found</p>
       )}
       </div> 
     </div>  
     
-  );
-
-
-  
+  ); 
 }
-
 export default App;
 
 
