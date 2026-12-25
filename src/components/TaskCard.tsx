@@ -30,17 +30,19 @@ function TaskCard({task,onEdit,onDelete} : TaskCardProperties) {
 
             <hr />
 
-            <button 
-                type="button" 
-                onClick={() => {
-                    console.log("clicked");
-                    onEdit(task);
-                }}
-            >
-                Edit
-            </button>
+            <div style={{ display: "flex", gap: "10px" }}>
+                <button 
+                    type="button" 
+                    onClick={() => {
+                        console.log("clicked");
+                        onEdit(task);
+                    }}
+                >
+                    Edit
+                </button>
 
-            <button type="button" onClick={() => onDelete(task.id)}>Delete</button>
+                <button type="button" onClick={() => onDelete(task.id)}>Delete</button>
+            </div>    
         </div>
     
     );  

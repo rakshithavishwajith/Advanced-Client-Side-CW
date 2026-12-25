@@ -65,7 +65,7 @@ function TaskForm ({onAddTask, initialTask, onCancel} : TaskFormProperties) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form  className = "task-form "onSubmit={handleSubmit}>
             <h2>{initialTask ? "Edit Task" : "Add New Task"}</h2>
             <div>
                 <label htmlFor="taskTitle"> Task Title </label>

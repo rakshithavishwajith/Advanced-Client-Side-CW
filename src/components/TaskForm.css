@@ -1,6 +1,50 @@
+.task-form {
+  display: grid ;
+  gap: 16px;
+  padding: 24px ;
+  background: rgb(129, 113, 131);
+  border: 1px solid #bcc6d3;
+  border-radius : 12px;
+}
 
-.formError {
-  color: #f87171;
+.task-form label,
+.task-filters label {
+  display: block;
+  margin-bottom : 6px;
+  font-weight: 600 ;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select,
+.task-filters input,
+.task-filters select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: white;
+  color: #172033;
+  font: inherit;
+}
+
+.task-form textarea {
+  resize: vertical;
+}
+
+.form-error {
+  color: #b91c1c ;
   font-size: 14px;
-  margin-top: 10px;
+}
+
+.login-page  {
+  max-width: 450px;
+  margin : 40px auto;
+  padding: 16px;
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px ;
 }
