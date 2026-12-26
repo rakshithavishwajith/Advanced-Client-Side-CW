@@ -34,7 +34,6 @@ function TaskCard({task,onEdit,onDelete} : TaskCardProperties) {
                 <Button
                     variant = "secondary" 
                     onClick={() => {
-                        console.log("clicked");
                         onEdit(task);
                     }}
                 >

@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import {Navigate, useNavigate} from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
-import Button from "../components/Button";
+
 
 function LoginPage () {
     const [username, setUsername] = useState("");

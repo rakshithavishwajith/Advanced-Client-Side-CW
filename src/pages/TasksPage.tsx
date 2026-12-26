@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { getTasks } from "../services/taskService";
 import type { Task, TaskPriority, TaskStatus } from "../types/task";
 import TaskCard from "../components/TaskCard";
 import "../App.css";
@@ -44,19 +43,7 @@ function TasksPage () {
   }, [tasks, isLoaded] );
     
 
-  const totalTasks = tasks.length;
 
-  const pendingTasks = tasks.filter(
-    (task) => task.status === "Pending"
-  ).length;
-
-  const inProgressTasks = tasks.filter(
-    (task) => task.status === "In progress"
-  ).length;
-
-  const completedTasks = tasks.filter(
-    (task) => task.status === "Completed"
-  ).length;
 
   function handleAddTask (task : Task) {
     addTask(task);
@@ -92,7 +79,7 @@ function TasksPage () {
     return <p role = "alert">{loadError}</p>;
   }
 
-  {storageError && ( <p role="alert" >{storageError}</p>)}
+  
 
   if(!isLoaded) {
     return <p role = "status">Loading tasks...</p>
@@ -120,6 +107,9 @@ function TasksPage () {
   return (
     <div>
       <h1>TaskFlow - Personal Task Manager</h1>
+
+      {storageError && ( <p role="alert" >{storageError}</p>)}
+      
       <p>Total Tasks {tasks.length} </p>
 
       <TaskStats tasks={tasks} />

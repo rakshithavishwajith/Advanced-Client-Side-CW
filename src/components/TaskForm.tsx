@@ -39,7 +39,7 @@ function TaskForm ({onAddTask, initialTask, onCancel} : TaskFormProperties) {
         }
 
         setError ("") ;
-        console.log ("Form Submitted");
+        
 
         const newTask : Task = {
             id : initialTask?.id ?? Date.now (),

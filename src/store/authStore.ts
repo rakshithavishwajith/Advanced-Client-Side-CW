@@ -9,7 +9,7 @@ interface AuthStore {
         username : string,
         password: string
 
-    ) => Boolean ;
+    ) => boolean ;
 
     logout : () => void;
 }
