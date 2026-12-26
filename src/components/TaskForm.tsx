@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react"; 
 import type { Task ,TaskPriority, TaskStatus } from "../types/task";
+import Button from "./Button";
 import "./TaskForm.css";
 
 interface TaskFormProperties {
@@ -74,6 +75,7 @@ function TaskForm ({onAddTask, initialTask, onCancel} : TaskFormProperties) {
                 type="text" value={title}
                 onChange={(event ) => setTitle(event.target.value)}
                 placeholder="Enter task title"
+                aria-invalid = {error === "Task title is required"}
                 />
             </div>
 
@@ -122,11 +124,14 @@ function TaskForm ({onAddTask, initialTask, onCancel} : TaskFormProperties) {
                 />
             </div>
 
-            {error && <p className="formError"> {error}</p>}
+            {error  && (
+                <p id = "form-error" role = "alert" className="form-error"> 
+                {error}
+                </p>)}
 
-            <button type = "submit" >
+            <Button type = "submit" >
                 {initialTask ? "Update Task" : "Add Task"}
-            </button>
+            </Button>
 
             {onCancel && (
                 <button type="button" onClick={onCancel}>Cancel</button>

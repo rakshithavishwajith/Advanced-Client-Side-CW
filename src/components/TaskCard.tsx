@@ -1,6 +1,8 @@
 import type {Task} from "../types/task";
 import {Link} from "react-router-dom";
+import Button from "./Button";
 import "./TaskCard.css";
+import StatusBadge from "./StatusBadge";
 
 interface TaskCardProperties {
     task : Task;
@@ -18,9 +20,7 @@ function TaskCard({task,onEdit,onDelete} : TaskCardProperties) {
                     {task.priority}
                 </span>
 
-                <span className= {`statusBadge status-${task.status.toLowerCase().replaceAll(" ", "-")}`}>
-                    {task.status}
-                </span>
+                <StatusBadge status = {task.status} />
             </div>
             
             <p>Due date: {task.dueDate}</p>
@@ -31,17 +31,17 @@ function TaskCard({task,onEdit,onDelete} : TaskCardProperties) {
             <hr />
 
             <div style={{ display: "flex", gap: "10px" }}>
-                <button 
-                    type="button" 
+                <Button
+                    variant = "secondary" 
                     onClick={() => {
                         console.log("clicked");
                         onEdit(task);
                     }}
                 >
                     Edit
-                </button>
+                </Button>
 
-                <button type="button" onClick={() => onDelete(task.id)}>Delete</button>
+                <Button variant ="danger" onClick={() => onDelete(task.id)}>Delete</Button>
             </div>    
         </div>
     

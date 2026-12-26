@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import {Link, useParams} from "react-router-dom";
 import { useTaskStore } from "../store/taskStore";
+import StatusBadge from "../components/StatusBadge";
 
 function TaskDetailsPage (){
     const {id} = useParams();
@@ -41,7 +42,7 @@ function TaskDetailsPage (){
             <h1> {task.title}</h1>
             <p> {task.description}</p>
             <p> Priority : {task.priority}</p>
-            <p>Status : {task.status}</p>
+            <StatusBadge status = {task.status} />
             <p> Due date : {task.dueDate}</p>
 
             <Link to= "/tasks"> Back to tasks</Link>
