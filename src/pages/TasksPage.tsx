@@ -184,10 +184,10 @@ function TasksPage () {
         />
       )}
 
-      
+      <br></br>
 
       <h2> My Tasks</h2>
-      <br></br>
+      
 
       <div className="task-grid">
       {visibleTasks.map((task) => (

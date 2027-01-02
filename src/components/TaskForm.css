@@ -2,7 +2,7 @@
   display: grid ;
   gap: 16px;
   padding: 24px ;
-  background: rgb(129, 113, 131);
+  background: rgb(135, 149, 153);
   border: 1px solid #bcc6d3;
   border-radius : 12px;
 }
@@ -25,7 +25,7 @@
   border: 1px solid #64748b;
   border-radius: 6px;
   background: white;
-  color: #172033;
+  color: #3a404d;
   font: inherit;
 }
 

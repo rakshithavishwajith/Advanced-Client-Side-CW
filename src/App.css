@@ -204,7 +204,7 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #1c3e5e;
+  background: #26364A;
   color: #010307;
 }
 
@@ -292,11 +292,13 @@ nav a.active {
 
 .stat-card h2 {
   font-size: 15px;
+  color: black;
 }
 
 .stat-card p {
   font-size: 28px;
   font-weight: bold;
+  color: black;
 }
 
 
@@ -319,6 +321,11 @@ nav a.active {
 
 .task-card {
   overflow-wrap: anywhere;
+  background-color: rgb(209, 205, 199);
+  color: #172033;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 20px;
 }
 
 
